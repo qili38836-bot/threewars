@@ -1,0 +1,183 @@
+/* 自定义字体 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局样式重置 */
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-pink-50 to-purple-50 font-sans antialiased;
+    font-family: 'Inter', 'PingFang SC', 'Helvetica Neue', sans-serif;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+}
+
+/* 自定义组件样式 */
+@layer components {
+  /* 磨砂玻璃效果 */
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-lg border border-white/20;
+  }
+
+  /* 渐变背景 */
+  .gradient-bg {
+    background: linear-gradient(135deg, #FF6B9D 0%, #FFA7C4 100%);
+  }
+
+  /* 卡片悬停效果 */
+  .card-hover {
+    @apply transition-all duration-300 ease-out hover:scale-105 hover:shadow-2xl;
+  }
+
+  /* 进度条样式 */
+  .progress-bar {
+    @apply relative overflow-hidden rounded-full bg-gray-200;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-1000 ease-out;
+    background: linear-gradient(90deg, #FF6B9D 0%, #FFA7C4 100%);
+  }
+
+  /* 状态标签样式 */
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .status-not-started {
+    @apply bg-gray-100 text-gray-800;
+  }
+
+  .status-in-progress {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .status-completed {
+    @apply bg-blue-100 text-blue-800;
+  }
+
+  .status-delayed {
+    @apply bg-red-100 text-red-800;
+  }
+
+  /* 按钮样式 */
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:from-primary-600 hover:to-primary-700 hover:shadow-lg active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary-600 border border-primary-200 px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:bg-primary-50 hover:border-primary-300 active:scale-95;
+  }
+
+  /* 输入框样式 */
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+
+  /* 表格样式 */
+  .table-container {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden;
+  }
+
+  /* 导航栏样式 */
+  .navbar {
+    @apply glass-effect shadow-sm border-b border-white/20;
+  }
+
+  /* 页面容器 */
+  .page-container {
+    @apply min-h-screen p-6;
+  }
+
+  .content-container {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
+/* 工具类 */
+@layer utilities {
+  /* 文本渐变 */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 bg-clip-text text-transparent;
+  }
+
+  /* 阴影层次 */
+  .shadow-soft {
+    box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  .shadow-strong {
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1), 0 2px 9px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* 滚动条样式 */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #FF6B9D #f1f5f9;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-primary-400 rounded-full hover:bg-primary-500;
+  }
+}
+
+/* Ant Design 主题定制 */
+.ant-table-thead > tr > th {
+  @apply bg-gray-50 font-semibold text-gray-700;
+}
+
+.ant-table-tbody > tr:hover > td {
+  @apply bg-primary-50;
+}
+
+.ant-btn-primary {
+  @apply bg-gradient-to-r from-primary-500 to-primary-600 border-primary-500 hover:from-primary-600 hover:to-primary-700 hover:border-primary-600;
+}
+
+.ant-progress-circle-path {
+  stroke: url(#gradient) !important;
+}
+
+/* 动画关键帧 */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .page-container {
+    @apply p-4;
+  }
+  
+  .content-container {
+    @apply px-2;
+  }
+}
